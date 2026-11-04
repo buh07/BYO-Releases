@@ -3,7 +3,7 @@
 Public download home for the **BYO installer**: the native Rust `byo` launcher,
 compiled firmware MCP sidecar, and workflow pack for Codex and Claude.
 
-The current public build is the unsigned [v0.1.10 preview](https://github.com/buh07/BYO-Releases/releases/tag/v0.1.10).
+The current public build is the unsigned [v0.1.12 preview](https://github.com/buh07/BYO-Releases/releases/tag/v0.1.12).
 It supports macOS 12+ on Apple silicon and Intel, Windows 10 22H2/11 x86-64,
 and Linux x86-64 with glibc 2.28+.
 
@@ -17,25 +17,25 @@ and administrator access are not required. Keep `--allow-unsigned` /
 ### macOS - Apple silicon
 
 ```sh
-(set -e; installer=$(curl -fsSL https://github.com/buh07/BYO-Releases/releases/download/v0.1.10/install.sh); printf '%s\n' "$installer" | sh -s -- --version 0.1.10 --base-url https://github.com/buh07/BYO-Releases/releases/download/v0.1.10 --sha256 73b36be293ac2913fab11ee4ac8cae593b9a8ffab1ee3480730094903fe7afcd --allow-unsigned)
+(set -e; installer=$(curl -fsSL https://github.com/buh07/BYO-Releases/releases/download/v0.1.12/install.sh); printf '%s\n' "$installer" | sh -s -- --version 0.1.12 --base-url https://github.com/buh07/BYO-Releases/releases/download/v0.1.12 --sha256 e901e2e6bd89e9abe9bf0cfe183df6c4c4106a63b24014c357a4a975c7fca195 --allow-unsigned)
 ```
 
 ### macOS - Intel
 
 ```sh
-(set -e; installer=$(curl -fsSL https://github.com/buh07/BYO-Releases/releases/download/v0.1.10/install.sh); printf '%s\n' "$installer" | sh -s -- --version 0.1.10 --base-url https://github.com/buh07/BYO-Releases/releases/download/v0.1.10 --sha256 9fd91020b2413a4c1addf1f17363affb10cbd329b0b1440f7770bf59c1469441 --allow-unsigned)
+(set -e; installer=$(curl -fsSL https://github.com/buh07/BYO-Releases/releases/download/v0.1.12/install.sh); printf '%s\n' "$installer" | sh -s -- --version 0.1.12 --base-url https://github.com/buh07/BYO-Releases/releases/download/v0.1.12 --sha256 7ae6d6d829191a604c38c886184d1af85f008687d618b3211e33e9f62650d63f --allow-unsigned)
 ```
 
 ### Windows - x86-64 (PowerShell)
 
 ```powershell
-& ([scriptblock]::Create((New-Object System.Net.WebClient).DownloadString('https://github.com/buh07/BYO-Releases/releases/download/v0.1.10/install.ps1'))) -Version 0.1.10 -BaseUrl 'https://github.com/buh07/BYO-Releases/releases/download/v0.1.10' -Sha256 72e05d48e9632d08249bfa6fddc3f2a0713015234fac5214abc1ca0fb274013d -AllowUnsigned
+& ([scriptblock]::Create((New-Object System.Net.WebClient).DownloadString('https://github.com/buh07/BYO-Releases/releases/download/v0.1.12/install.ps1'))) -Version 0.1.12 -BaseUrl 'https://github.com/buh07/BYO-Releases/releases/download/v0.1.12' -Sha256 76de17993398990c56f065f43d5e3ee149b0b41e059be30cd9f444855904eb25 -AllowUnsigned
 ```
 
 ### Linux - x86-64, glibc 2.28+
 
 ```sh
-(set -e; installer=$(curl -fsSL https://github.com/buh07/BYO-Releases/releases/download/v0.1.10/install.sh); printf '%s\n' "$installer" | sh -s -- --version 0.1.10 --base-url https://github.com/buh07/BYO-Releases/releases/download/v0.1.10 --sha256 ca03c9b0ed814b37df1e9babdd890f71a46773ff701a03df00eb61960029d67b --allow-unsigned)
+(set -e; installer=$(curl -fsSL https://github.com/buh07/BYO-Releases/releases/download/v0.1.12/install.sh); printf '%s\n' "$installer" | sh -s -- --version 0.1.12 --base-url https://github.com/buh07/BYO-Releases/releases/download/v0.1.12 --sha256 07b82231788f1e52a30007f4d6fadf23f15cbc3ac6700881b56e08130673624f --allow-unsigned)
 ```
 
 Installation adds BYO to `PATH`. On macOS/Linux, open a new terminal afterward.
@@ -43,7 +43,7 @@ The inline Windows command makes `byo` available in the current PowerShell
 session; restart other terminal apps that were already open.
 
 These bundles are unsigned and not notarized. Signed automatic updates are not
-available. The [release assets](https://github.com/buh07/BYO-Releases/releases/tag/v0.1.10)
+available. The [release assets](https://github.com/buh07/BYO-Releases/releases/tag/v0.1.12)
 also include native archives, separate `.sha256` receipts and installer scripts
 for manual/offline installation. Use `sh ./install.sh --bundle ./ARCHIVE` on
 macOS/Linux or `powershell -NoProfile -ExecutionPolicy Bypass -File ./install.ps1
@@ -138,3 +138,7 @@ background for up to about two minutes.
 Every uninstall prints a receipt. Add `--receipt <path>` to write it as JSON.
 Downloaded release archives, receipts, and installer scripts are ordinary files
 outside the BYO installation and are not deleted automatically.
+
+## Preview validation status
+
+This is an unsigned preview. The exact canonical quality/build gates passed; full independent source/native/installed, real-model, native-client hook and safe two-board acceptance remains pending. Real model and hardware deployments are tested locally, never in GitHub Actions. Checksums provide file integrity, not signing or notarization.
