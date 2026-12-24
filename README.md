@@ -144,4 +144,4 @@ outside the BYO installation and are not deleted automatically.
 
 ## Preview validation status
 
-This is an unsigned preview. Both independent prebuild reviews and the exact canonical quality/build gates passed; full final native/installed, real-model, native-client hook and safe two-board acceptance remains pending. Real model and hardware deployments are tested locally, never in GitHub Actions. Checksums provide file integrity, not signing or notarization.
+This is an unsigned preview. The required GitHub build and test jobs passed for this exact source, and an independent final review and an independent final test both ended in PASS. The Windows package was used with real Codex and Claude clients on two connected boards; some of that board evidence comes from earlier 0.1.14 builds. The macOS and Linux packages were installed and checked on GitHub's machines only. The [release notes](https://github.com/buh07/BYO-Releases/releases/tag/v0.1.14) list the known limits, including the tests that failed or were not run. Real model and hardware deployments are tested locally, never in GitHub Actions. Checksums provide file integrity, not signing or notarization.
